@@ -1,0 +1,20 @@
+# Keil MDK 编译产物与本地状态
+*.o
+*.d
+*.crf
+*.dep
+*.axf
+*.hex
+*.map
+*.htm
+*.lnp
+*.iex
+*.lst
+*.bak
+*.bak_*
+*.uvguix.*
+*.log
+/MDK-ARM/yaokon/
+/MDK-ARM/DebugConfig/
+.vscode/
+.git_backup_nested/
