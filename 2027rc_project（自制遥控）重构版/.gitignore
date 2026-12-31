@@ -13,6 +13,7 @@
 /*.docx
 /*.md
 !README.md
+!AGENTS.md
 *.pdf
 # 仓库只收录源码，厂家 PDF 手册一律不入库
 # 串口 / 姿态调试数据导出

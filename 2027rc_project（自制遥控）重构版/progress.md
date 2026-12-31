@@ -1,6 +1,6 @@
 # progress
 
-- 最后更新：2026-12-27 16:00
+- 最后更新：2026-12-31 09:46
 
 ## 当前进度
 - 2026-11-21：遥控链路由 SBUS 换成自制遥控（USART5/huart5，115200 8N1）。代码已改完，**未编译、未上板**。详见 `dm_demo/docs/调车日志.md`。
@@ -250,3 +250,5 @@
 - 2026-12-19 15:53 **v2.0 稳定重要版本 Git 固化**：同步适配 `test_v2_robot.c` 的 `test_08`/`test_11` 速度断言跟随 `LIFT_BOOT_HOME_RPM`/`LIFT_RESET_DOWN_RPM` 宏（保留主人实调 `1100/1100/2500 rpm`）；车端 GCC 12/12 + Keil 0 Error 0 Warning、遥控端 GCC 9/9 全绿后双仓提交并打成对带注标签 `v2.0-stable-20261219`——车端重构版分支 `refactor/v2-arch` 提交 `17e7685`，遥控端 `Remote` 分支 `main` 提交 `f32b458`，双仓工作区均干净。
 - 2026-12-19 16:36 落地**陀螺仪方案 A（车体系 + 柔顺直行锁头）**：(1) `robot_config.h` 拆分 `CHASSIS_FIELD_ORIENTED_ENABLE=0u`（车体系固定 180°、前推永远=车头）与 `CHASSIS_HEADING_ENABLE=1u`（开启柔顺锁头），新增 `CHASSIS_YAW_KP=2.8f` / `CHASSIS_YAW_KD_GYRO=0.12f` / `CHASSIS_YAW_DEADBAND_DEG=0.5f` / `CHASSIS_YAW_MAX_VW=3.5f` / `CHASSIS_YAW_VW_SLEW_PER_STEP=0.12f` / `CHASSIS_YAW_LOCK_DELAY_MS=150u` / `CHASSIS_YAW_LOCK_MAX_WAIT_MS=400u` / `CHASSIS_YAW_STILL_DPS=8.0f` / `CHASSIS_YAW_GYRO_SIGN=1.0f`，485 `IMU_TASK_PERIOD_MS` 50→15 ms（≈66 Hz），全部 163 个宏均带中文备注；(2) `imu_modbus.c` 发帧前清 UART 错误与冲 RX FIFO 并放宽接收超时至 8 ms，`robot_def.h`/`imu_service.c` 发布 `gyro_z_dps`；(3) `chassis_app.h/.c` 实现直行起步即锁、松旋转杆后等旋转斜坡归零 + 150 ms 且 `|gyro_z|<=8 deg/s` 惯性停稳再锁角防回弹、连续软死区 + 真角速度阻尼 + 2 ms 斜坡限幅 + 车速滑块增益补偿，并修复 `imu->valid==0` 时 `current_yaw_deg` 跳 0° 翻转方向的 bug；(4) `test_v2_robot.c` 新增 `test_13_chassis_plan_a_heading_hold`。GCC 13/13 全过，Keil ARMCC V5.06 编译 0 Error 0 Warning（`Code=55730 RO-data=1402 RW-data=284 ZI-data=106692`），待上板实测手感。
 - 2026-12-27 16:00 接入 ODrive 0.5.1 CANSimple 舵轮轮向驱动与左摇杆单轮测试：新增 `modules/motor/odrive_motor.h/.c`，`app/robot_config.h` 增 `ODRIVE_TEST_ENABLE=1u` 等参数，`app/robot_init.h/.c` 挂 `FDCAN1`（掩码 `0x7E0` 收 `0x020~0x03F`）+ `daemon("odrive_1")` 并在测试模式下由 `Chassis_Task` 接管左摇杆控速，加入 `MDK-ARM/R1.uvprojx`；`tests/v2/test_v2_robot.c` 新增 `test_14` 并 GCC 14/14 全过，Keil ARMCC V5.06 编译 0 Error 0 Warning（`Code=53782 RO-data=1350 RW-data=284 ZI-data=106796`），待上板悬空实测。
+- 2026-12-29 19:04 分支归一化到单分支 `main`（代码零改动）：GitHub 新仓 `https://github.com/mangguorenchi/endless-2027TR-` 清理全部 `history/*` 分支与标签，仅保留 `main`（`2c408fe`）；本仓本地 `main` 指向原 `refactor/v2-arch` HEAD（`05896ca`）并删除其余 6 个本地分支，仅保留 `main`（原有 3 个历史标签保留）。
+- 2026-12-31 09:46 新增 `AGENTS.md`（写明三层架构、5 任务表、硬件约束、ARMCC V5.06 与安全红线、GCC 14/14 主机单测与 Keil 验证门禁），`.gitignore` 放开 `!AGENTS.md`，并连同原版车端、遥控端及仓库根 `AGENTS.md` 一并推送至 GitHub `endless-2027TR-` `main`。

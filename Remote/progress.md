@@ -1,6 +1,6 @@
 # 遥控器（yaokon / Remote）进度笔记
 
-- 最后更新：2026-12-15 19:37
+- 最后更新：2026-12-31 09:46
 - 当前阶段：遥控器固件全量重构 + 急停 `0x0E` + Keil Watch 在线校准入口完成（Keil 0 Error 0 Warning + GCC 9/9 单测通过，待上板校准实测）
 - 项目根：D:\stm32\doc\ROBOCON\Remote
 
@@ -85,3 +85,4 @@ cd "D:\stm32\doc\stm32\stm32\2027rc_project （自制遥控）\2027rc_project\dm
 - 2026-12-14 10:18 遥控器固件全量重构完成（App/Bsp 分层、DMA 化、三级窄量程摇杆滤波、事件队列、校准安全锁中位、Magic+CRC32 Flash、IWDG），GCC 7/7 单测通过，Keil 重建 0 Error 0 Warning（基线 tag `pre-refactor-20261214`）
 - 2026-12-15 19:02 按方案 A1 接入急停键 `0x0E` 高优通道（全页放行、清队列立即插队 + 5 帧连发、锁中位与清气泵位），GCC 8/8 单测通过，Keil 重建 0 Error 0 Warning
 - 2026-12-15 19:37 新增 Keil Watch 在线校准入口（`g_keil_cal_cmd` / `g_remote_app` / `remote_app_debug_cal_cmd`），GCC 9/9 单测通过，Keil 重建 0 Error 0 Warning（`Code=26308`）
+- 2026-12-31 09:46 新增 `AGENTS.md`（写明 `App/Bsp` 依赖注入分层、零 HAL 约束、18 B/10 B 双端协议与急停/校准安全红线、GCC 9/9 单测与 ARMCLANG V6 验证门禁），同步推送至 GitHub `endless-2027TR-` `main`。
